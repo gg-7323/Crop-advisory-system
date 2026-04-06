@@ -1,0 +1,137 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and farm preferences",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string", "format": "uri" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "location": { "type": "string" },
+        "soilType": { "type": "string" },
+        "soilAnalysis": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "User reviews and ratings for the app",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "userName": { "type": "string" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "timestamp": { "type": "object" },
+        "adminReply": { "type": "string" },
+        "repliedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "rating", "comment"]
+    },
+    "Contact": {
+      "title": "Contact",
+      "description": "Support requests from users",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "userName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "timestamp": { "type": "object" },
+        "status": { "type": "string", "enum": ["pending", "resolved"] }
+      },
+      "required": ["uid", "email", "subject", "message", "status"]
+    },
+    "Feedback": {
+      "title": "Feedback",
+      "description": "General app feedback",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "message": { "type": "string" },
+        "timestamp": { "type": "object" }
+      },
+      "required": ["uid", "message"]
+    },
+    "Discussion": {
+      "title": "Discussion",
+      "description": "Community discussion messages",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorPhoto": { "type": "string", "format": "uri" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "object" }
+      },
+      "required": ["uid", "authorName", "message"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "User farm management tasks",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "title": { "type": "string" },
+        "priority": { "type": "string", "enum": ["High", "Medium", "Low"] },
+        "completed": { "type": "boolean" },
+        "cropName": { "type": "string" },
+        "createdAt": { "type": "object" }
+      },
+      "required": ["uid", "title", "priority", "completed"]
+    },
+    "Rotation": {
+      "title": "Rotation",
+      "description": "Crop rotation history",
+      "type": "object",
+      "properties": {
+        "cropName": { "type": "string" },
+        "season": { "type": "string" },
+        "impact": { "type": "string" },
+        "weatherImpact": { "type": "string" },
+        "ph": { "type": "number" },
+        "nitrogen": { "type": "number" },
+        "phosphorus": { "type": "number" },
+        "potassium": { "type": "number" },
+        "date": { "type": "object" }
+      },
+      "required": ["cropName", "season", "date"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/users/{uid}/rotations/{rotationId}": {
+      "schema": "Rotation",
+      "description": "User crop rotation history"
+    },
+    "/users/{uid}/tasks/{taskId}": {
+      "schema": "Task",
+      "description": "User tasks"
+    },
+    "/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "App reviews"
+    },
+    "/contacts/{contactId}": {
+      "schema": "Contact",
+      "description": "Support contacts"
+    },
+    "/feedback/{feedbackId}": {
+      "schema": "Feedback",
+      "description": "General feedback"
+    },
+    "/discussions/{discussionId}": {
+      "schema": "Discussion",
+      "description": "Community discussions"
+    }
+  }
+}

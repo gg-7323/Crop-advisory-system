@@ -1,0 +1,9 @@
+{
+  "name": "AgroMate: Weather & Crop Advisor",
+  "description": "A smart weather-driven crop recommendation and management system using Gemini AI to optimize agricultural productivity.",
+  "requestFramePermissions": [
+    "geolocation",
+    "camera",
+    "microphone"
+  ]
+}
